@@ -1,0 +1,352 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Skills of users {% endblock %} 
+{% block stylesheets %}
+{% endblock stylesheets %}
+
+{% block content %}
+
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Users</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Skill Data</li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+            <section class="content">
+
+                <ul class="nav nav-tabs" id="custom-content-above-tab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="custom-content-above-home-tab" data-toggle="pill" href="#custom-content-above-home" role="tab" aria-controls="custom-content-above-home" aria-selected="true">Skills of User</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="custom-content-above-profile-tab" data-toggle="pill" href="#custom-content-above-profile" role="tab" aria-controls="custom-content-above-profile" aria-selected="false">Trending Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="custom-content-above-messages-tab" data-toggle="pill" href="#custom-content-above-messages" role="tab" aria-controls="custom-content-above-messages" aria-selected="false">Add New Skills</a>
+                    </li>
+                </ul>
+
+        <div class="tab-content" id="custom-content-above-tabContent">
+
+        <div class="tab-pane fade active show" id="custom-content-above-home" role="tabpanel" aria-labelledby="custom-content-above-home-tab">
+
+            <!--find people by skill-->
+            <div class="box-body card p-3">
+                <div class="mb-2">
+                        <div class="row">
+                        <div class="col-md-10">                         
+                        <div class="input-group mb-3">
+
+                                <input type="text" class="form-control search_skill_input_class" placeholder="Type skill name" onkeyup="search_skill_input(this.value)" >
+                                <div class="input-group-append">
+                                <!-- <button class="btn btn-outline-secondary" type="button">Button</button> -->
+                                <button type="submit" class="btn  btn-default" id="search_by_skill">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                                </div>
+                            </div>
+                            </div>
+                        <div class="col-md">
+                            <button type="button" class="btn btn-block btn-primary" data-toggle="modal" data-target="#modal-lg">Department</button>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered">
+                    <tr>
+                    <th >Name</th>
+                    <th>Name By Admin</th>
+                    <th >Roll no</th>
+                    <th >Type</th>
+                    <th >Operation</th>
+                    </tr>
+                    <tbody id="populate_row_table">
+                    
+            
+                    </tbody></table>
+                </div>
+
+        </div>
+        <div class="tab-pane fade" id="custom-content-above-profile" role="tabpanel" aria-labelledby="custom-content-above-profile-tab">
+                       
+           <!-- count table -->                
+           <div class="box-body card p-3">
+            <div id="total_skills"></div>          
+                      <!-- user count table  -->
+                      <div class="card-body" id="populate_skill_count_table">
+                        
+                      </div>
+          </div>
+
+            </div>
+        <div class="tab-pane fade" id="custom-content-above-messages" role="tabpanel" aria-labelledby="custom-content-above-messages-tab">
+            
+            <!-- Add new skill form. -->
+            
+            <div class="card card-info">
+                
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form class="form-horizontal">
+                <div class="card-body"> <!--First Name-->
+                
+                    <div class="form-group row"><!--Email-->
+                    <label for="user_name" class="col-sm-2 col-form-label">Name</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="user_name" placeholder="Name">
+                    </div>
+                    </div>
+                    <div class="form-group row"><!--Email-->
+                    <label for="email_id" class="col-sm-2 col-form-label">Email</label>
+                    <div class="col-sm-10">
+                        <input type="email" class="form-control" id="email_id" placeholder="Email">
+                    </div>
+                    </div>
+                    <div class="form-group row"><!--Email-->
+                    <label for="roll_no" class="col-sm-2 col-form-label">Roll No</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="roll_no" placeholder="Roll Number">
+                    </div>
+                    </div>
+                    <div class="form-group row"> <!--Type-->
+                    <label for="user_type" class="col-sm-2 col-form-label">User Type</label>
+                        <div class="col-sm-10">
+                        <!-- <input class="form-control" id="user_type" placeholder="Select"> -->
+                        <select class="custom-select rounded-2" id="user_type">
+                        <option value="student">Student</option>
+                        <option value="staff">Staff</option>
+                        <option value="alumni">Alumni</option>
+                        </select>
+                        </div>
+                    </div>   
+                </div>
+                <!-- /.card-body -->
+                <div class="card-footer">
+                <button type="save" class="btn btn-info">Save</button>
+                </div>
+                <!-- /.card-footer -->
+            </form>
+            </div>
+            
+            
+        </div>
+        
+        </div>
+
+        </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+
+
+</div>
+<!-- ./wrapper -->
+
+<!-- model -->
+<!-- modal for uploading excel file -->
+<div class="modal fade" id="modal-upload" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Upload Excel File</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body" >
+            Excel sheet which you'll upload should be in accordance with the predefined format.
+            <div class="mt-2"><input  type="file" name="someName" id="upload_file" /></div>
+            <div class="mt-2"><a href="/download_csv" class="text-primary" >Download the format</a></div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="modal_function" onclick="upload_data()" data-dismiss="modal" disabled>Submit</button>
+        </div>
+      </div>
+      <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+  </div>
+
+  </div>
+
+<!--Modal for creating parent node-->
+<div class="modal fade" id="modal-default" style="display: none;" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="modal_heading">Update Information</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div>
+      <form class="form-horizontal">
+        <div class="card-body"> <!--First Name-->
+          
+            <div class="form-group row"><!--Email-->
+              <label for="user_name" class="col-sm-2 col-form-label">Name</label>
+              <div class="col-sm-10">
+                <input type="text" class="form-control" id="user_name_update" placeholder="Name">
+              </div>
+            </div>
+            <div class="form-group row"><!--Email-->
+              <label for="email_id" class="col-sm-2 col-form-label">Email</label>
+              <div class="col-sm-10">
+                <input type="email" class="form-control" id="email_id_update" placeholder="Email">
+              </div>
+            </div>
+            <div class="form-group row"><!--Email-->
+              <label for="roll_no" class="col-sm-2 col-form-label">Inst id</label>
+              <div class="col-sm-10">
+                <input type="text" class="form-control" id="roll_no_update" placeholder="Roll Number">
+              </div>
+            </div>
+            <div class="form-group row"> <!--Type-->
+              <label for="user_type" class="col-sm-2 col-form-label">User Type</label>
+                <div class="col-sm-10">
+                <!-- <input class="form-control" id="user_type" placeholder="Select"> -->
+                <select class="custom-select rounded-2" id="user_type_update">
+                  <option value="4">Student</option>
+                  <option value="2">Staff</option>
+                  <option value="3">Alumni</option>
+                </select>
+                </div>
+            </div>   
+        </div>
+        <!-- /.card-body -->
+
+      </form>
+    </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="save_update_user" data-dismiss="modal">Save changes</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+
+<!-- small model -->
+<div class="modal fade" id="modal-sm">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Comfirm Deactivate</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="user_name_field_deactivate">Deactivate the account</p>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="deactivate_user()">Yes</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<!-- small model -->
+<div class="modal fade" id="modal-sm">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Comfirm Reactivate</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="user_name_field_deactivate">Reactivate the account</p>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="reactivate_user()">Yes</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<!-- small model 2 for delete-->
+<div class="modal fade" id="modal-sm-2">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Comfirm Delete</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="user_name_field_delete">Delete the account: </p>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="delete_user()">Yes</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<!-- Select Department Modal -->
+<div class="modal fade" id="modal-lg">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Select the Department</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" >
+        <ul id="populate_hierarchy">
+
+        </ul>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Select Branch</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+{% endblock content %}
+
+{% block javascripts %}
+
+<script src="{{ url_for('static', filename='js/skills.js') }}"></script>
+{% endblock javascripts %}
